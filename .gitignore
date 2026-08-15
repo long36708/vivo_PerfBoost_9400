@@ -1,0 +1,11 @@
+# 系统与编辑器产物
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# 临时文件
+*.tmp
+*.bak
+.idea
+*.zip

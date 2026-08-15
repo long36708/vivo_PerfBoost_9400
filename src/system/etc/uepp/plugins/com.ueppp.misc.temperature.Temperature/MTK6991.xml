@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<group __id__="com.ueppp.misc.temperature.Temperature"
+    __ver__="1">
+    <elem __name__="accuracy"
+        ntc="1000"
+        battery="1000"
+        ps_battery="10"/>
+
+    <elem __name__="tick"
+        ntc="10"
+        battery="10"
+        ps_battery="10"/>
+
+    <elem __name__="simple_temp_config"
+        temp_open_front_flash_light="60"
+        temp_toast_front_flash_light="63"
+        temp_forbid_front_flash_light="64"
+        temp_broadcast_front_flash_close="63"
+        temp_broadcast_front_flash_restore="60"
+        temp_broadcast_rear_flash_close="63"
+        temp_broadcast_rear_flash_restore="60"
+        temp_reduce_fps="62"
+        temp_recover_fps="60"
+        temp_broadcast_camera_hull="60"
+        temp_scale_size="58"
+        temp_recover_size="56"
+        temp_switch_to_4g="65"
+        temp_switch_to_5g="63"
+        temp_broadcast_camera_trigger_start="58"
+        temp_broadcast_camera_trigger_end="75"
+        temp_to_packmode_unfreeze="62"
+        temp_to_packmode_enter="60"
+        temp_car_mode_start="63"
+        temp_check_ccc_enter="62"
+        temp_check_ccc_exit="60"
+        temp_check_ccc_battery="55"
+        temp_htp_nav_battery="65"
+        temp_htp_enter_battery="68"
+        temp_htp_quit="72"
+        temp_app_store_download_limit_min="28"
+        temp_app_store_download_limit_max="60"
+        temp_cpulimit_trigger_start="0"
+        temp_cpulimit_trigger_end="65"
+        temp_ntc_night_heat_enter_no_amb="70"
+        temp_ntc_night_heat_enter_with_amb="68"
+        temp_shell_night_heat_enter_with_amb="62"
+        temp_to_packmode_force_stop="69"
+        temp_to_packmode_freeze="65"
+        temp_easy_share_low_send="60"
+        temp_easy_share_high_send="63"
+        temp_easy_share_low_recv="60"
+        temp_easy_share_high_recv="63"
+        temp_easy_share_restore="63"/>
+
+    <group __id__="thermal_observe_define">
+        <set __name__="1012">
+            40;
+            50
+        </set>
+    </group>
+
+    <group __id__="virtual_temp_define">
+        <elem __name__="virtual_shell_ntc"
+            select_first_enable="virtual_shell;ntc"/>
+
+        <elem __name__="virtual_battery"
+            select_first_enable="battery;ps_battery"/>
+    </group>
+
+    <group __id__="virtual_temp_config">
+        <elem __name__="temp_hbm_enter"
+            virtual_temp="virtual_shell_ntc"
+            virtual_shell="60"
+            ntc="61"/>
+
+        <elem __name__="temp_hbm_quit"
+            virtual_temp="virtual_shell_ntc"
+            virtual_shell="57"
+            ntc="58"/>
+
+        <elem __name__="temp_htp_nav_shell_ntc"
+            virtual_temp="virtual_shell_ntc"
+            virtual_shell="70"
+            ntc="75"/>
+
+        <elem __name__="temp_htp_enter_shell_ntc"
+            virtual_temp="virtual_shell_ntc"
+            virtual_shell="73"
+            ntc="78"/>
+
+        <elem __name__="temp_check_opt_dex"
+            virtual_temp="virtual_shell_ntc"
+            virtual_shell="57"
+            ntc="58"
+            thermal_type="1012"
+            thermal_status="50"/>
+    </group>
+
+    <group __id__="country_region__V__IN">
+        <group __id__="virtual_temp_config">
+            <elem __name__="temp_htp_enter_shell_ntc"
+                virtual_temp="virtual_shell_ntc"
+                virtual_shell="73"
+                ntc="85"/>
+        </group>
+    </group>
+
+    <group __id__="country_region__V__EU">
+        <group __id__="virtual_temp_config">
+            <elem __name__="temp_htp_enter_shell_ntc"
+                virtual_temp="virtual_shell_ntc"
+                virtual_shell="73"
+                ntc="75"/>
+        </group>
+    </group>
+
+    <group __id__="cts_mode__V__yes">
+        <group __id__="virtual_temp_config">
+            <elem __name__="temp_htp_enter_shell_ntc"
+                virtual_temp="virtual_shell_ntc"
+                virtual_shell="73"
+                ntc="85"/>
+        </group>
+    </group>
+</group>
