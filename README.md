@@ -9,9 +9,10 @@
 ## 作用原理
 
 1. 挂载空 `*.rc` 文件遮蔽 `thermal_core` / `thermald` 服务自启
-2. 用 `disable_skin_control.conf` 覆盖 vendor thermal 配置
-3. 注入解除降频的 uepp `MTK6991.xml`（UtilPlugin / Temperature / ThermalTypeConfig）
-4. 开机 60 秒后：`service.sh` 停止温控服务、对所有温区写 `emul_temp`、关闭 ADPF/SVP、开启 cms_class 充电涡轮
+2. 注入解除降频的 uepp `MTK6991.xml`（UtilPlugin / Temperature / ThermalTypeConfig）
+3. 开机 60 秒后：`service.sh` 停止温控服务、对所有温区写 `emul_temp`、关闭 ADPF/SVP、开启 cms_class 充电涡轮
+
+> 注：原厂 `/vendor/etc/thermal/` 下已自带 `disable_*.conf` 等"禁用"模板，模块覆盖它们等于没改，故不再内置/覆盖这些 conf（见 docs/disable_conf_详解.md）。
 
 **不修改任何 lk / bootloader 分区。**
 
@@ -102,10 +103,17 @@ vivo_PerfBoost_9400/
 
 ## 构建
 
+> ⚠️ **打包注意事项**：不要使用 `tar -a -cf`（Windows 上实际调用 bsdtar），它会给 zip 内所有条目加上 `./` 前缀，导致 Android 端 `unzip` 解出 `./module.prop`、`/./customize.sh` 等，Magisk 的 `install_module` 找不到顶层文件而**安装失败**。请用不带前缀的打包方式：
+
 ```powershell
-# 修改 src/ 后重新打包
-tar -a -cf vivo_PerfBoost_9400.zip -C src .
+# 方式一：用仓库内的 Python 脚本重新打包（推荐）
+python _repack.py
+
+# 方式二：纯 PowerShell（注意先把 src 放到压缩目录里，不要包含 ./ 前缀）
+Compress-Archive -Path src\* -DestinationPath vivo_PerfBoost_9400.zip -Force
 ```
+
+> 验证 zip 内顶层条目应直接是 `module.prop`、`customize.sh`、`META-INF/...`，不应出现 `./` 前缀。
 
 ## 使用
 
